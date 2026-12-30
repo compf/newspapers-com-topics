@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newspaper topic finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Newspaper topic finder</h1>
+  <p id="status" role="status">Loading topics…</p>
+</header>
+
+<form id="controls" hidden>
+  <div class="decades" id="decades" role="group" aria-label="Jump to a decade"></div>
+
+  <div class="fields">
+    <label>From <input type="number" id="from" required></label>
+    <label>To <input type="number" id="to" required></label>
+    <label>Longest date range
+      <select id="maxDays">
+        <option value="62">2 months</option>
+        <option value="183">6 months</option>
+        <option value="365">1 year</option>
+        <option value="1095" selected>3 years</option>
+        <option value="1826">5 years</option>
+        <option value="3652">10 years</option>
+      </select>
+    </label>
+    <label>Region <select id="region"></select></label>
+    <label>Term contains <input type="search" id="text" placeholder="e.g. murder"></label>
+    <label>Links <input type="number" id="count" min="1" max="200" value="25" required></label>
+  </div>
+
+  <fieldset>
+    <legend>Categories</legend>
+    <div id="categories"></div>
+    <button type="button" class="quiet" id="toggleAll">Clear all</button>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="primary">New list</button>
+    <button type="button" id="copy">Copy links</button>
+    <span id="matching"></span>
+  </div>
+</form>
+
+<div id="problems" class="notice" hidden></div>
+<main><ol id="results"></ol></main>
+
+<script src="generator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
